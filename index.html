@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selma</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(#a1c2fb, #f2b8dd);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container { width:100%; max-width:420px; }
+
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  @keyframes wobble { 0%,100%{transform:rotate(0);} 25%{transform:rotate(-8deg);} 50%{transform:rotate(8deg);} 75%{transform:rotate(-6deg);} }
+  @keyframes flyRight { 0%{transform:translateX(0) translateY(0) scale(1); opacity:1;} 100%{transform:translateX(40px) translateY(-100px) scale(1.5); opacity:0;} }
+
+  /* Profile Bubble */
+  .profile-bubble { width: 90%; max-width: 240px; padding: 25px 0 35px; background: #f4aae0; border-radius: 50px; text-align: center; margin: 0 auto; animation: float 4s ease-in-out infinite; box-shadow: 0 8px 18px rgba(0,0,0,0.1); }
+  .profile-icon { width:70px; height:70px; background:#fff; border-radius:50%; margin:-45px auto 0; border:5px solid #f4aae0; overflow:hidden; }
+  .profile-icon img { width:100%; height:100%; object-fit:cover; }
+  .profile-text { margin-top:15px; font-size:1.1rem; font-weight:600; color:#fff; }
+
+  /* Small Icons */
+  .mini-row { margin-top:60px; display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+  .mini-icon, .polaroid { width:75px; height:75px; border-radius:20px; overflow:hidden; display:flex; justify-content:center; align-items:center; }
+  .mini-icon img, .polaroid img { width:100%; height:100%; object-fit:cover; }
+
+  /* Messages */
+  .message-wrapper { width:100%; margin: 20px 0; position: relative; display:flex; justify-content:center; }
+  .message-box { width: 90%; max-width: 400px; background: #ffffffcc; border-radius:20px; padding:15px 20px; display:flex; gap:8px; align-items:center; animation: float 5s ease-in-out infinite; backdrop-filter:blur(5px); position:relative; flex-wrap:wrap; }
+  .message-box p { font-size:1rem; color:#333; line-height:1.5; }
+  .emoji-container { position:absolute; right:-25px; top:50%; transform:translateY(-50%); }
+  .emoji { position:absolute; font-size:20px; opacity:0; animation:flyRight 3.5s linear infinite; }
+  .e1{animation-delay:0s;} .e2{animation-delay:1s;} .e3{animation-delay:2s;}
+  .envelope-icon { width:30px; position:absolute; left:-40px; top:50%; transform:translateY(-50%); animation:wobble 2s ease-in-out infinite; }
+
+  /* Plane */
+  .plane-wrapper { position:relative; width:80%; max-width:200px; margin:40px auto; }
+  .plane-wrapper img { width:100%; object-fit:contain; }
+  .cloud { position:absolute; width:40%; height:30px; background:#ffffffaa; filter:blur(8px); border-radius:50px; top:20px; }
+  .cloud.left { left:-10%; }
+
+  /* Memories */
+  .memories-section { text-align:center; margin:40px 0; display:flex; flex-direction:column; align-items:center; }
+  .memories-section h2 { color:#4a5b73; margin-bottom:20px; }
+  .memories-grid { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; }
+  .memories-grid .polaroid { width:30%; min-width:80px; max-width:120px; padding:6px; background:white; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.15); position:relative; }
+  .polaroid-date { position:absolute; bottom:6px; right:6px; font-size:10px; color:#333; background:rgba(255,255,255,0.7); padding:2px 4px; border-radius:4px; }
+
+  .memories-section video { width:100%; max-width:420px; border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,0.2); margin-top:20px; }
+
+  /* Background Images */
+  .bg-images img { width:100%; max-width:150%; object-fit:contain; display:block; margin-bottom:1px; }
+
+  /* Responsive tweaks */
+  @media (max-width:480px) {
+    .profile-bubble { width:90%; padding:20px 0 30px; }
+    .message-box { padding:12px 15px; }
+    .emoji-container { right:-20px; }
+    .envelope-icon { left:-35px; width:25px; }
+    .memories-grid .polaroid { width:40%; min-width:70px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Audio autoplay muted -->
+<audio id="bgAudio" loop autoplay muted>
+  <source src="sahabat.mp3" type="audio/mpeg">
+  Browser kamu tidak mendukung audio.
+</audio>
+
+<script>
+  const audio = document.getElementById('bgAudio');
+  // Coba unmute setelah user gesture
+  document.addEventListener('click', () => {
+    if(audio.muted){
+      audio.muted = false;
+      audio.play();
+    }
+  });
+</script>
+
+<div class="container">
+
+  <!-- Profile Bubble -->
+  <div class="profile-bubble">
+    <div class="profile-icon">
+      <img src="foto/profile.png" alt="Profile">
+    </div>
+    <div class="profile-text"><b> <i>Hai...</i> <br> Makasih yaa untuk 5 bulan yang luar biasa.</b></div>
+  </div>
+
+  <!-- Small Icons -->
+  <div class="mini-row">
+    <div class="mini-icon"><img src="foto/camera.png" alt="Camera"></div>
+    <div class="mini-icon"><img src="foto/arah.png" alt="Arah"></div>
+    <div class="polaroid"><img src="foto/fotbar.jpeg" alt="Foto Bar"></div>
+  </div>
+
+  <!-- Plane -->
+  <div class="plane-wrapper">
+    <div class="cloud left"></div>
+    <img src="foto/pesawat.png" alt="Pesawat">
+  </div>
+
+  <!-- Messages -->
+  <div class="message-wrapper">
+    <div class="message-box">
+      <p>Aku benar-benar bersyukur pernah kerja bareng kamu dari hal kecil sampai hal besar yang kita lewati. Terima kasih sudah jadi teman yang baik, partner yang selalu ada, dan seseorang yang bikin hari-hariku terasa lebih ringan.</p>
+      <div class="emoji-container">
+        <span class="emoji e1">💙</span><span class="emoji e2">💙</span><span class="emoji e3">💙</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="message-wrapper">
+    <div class="message-box">
+      <p>Aku nggak pernah nyangka bisa sedekat itu sama seseorang di tempat kerja, kembar baju tanpa janjian, saling ngerti tanpa banyak kata, misuh bareng, ribut ngurusin Rigel, dan kerjaan apa pun yang ujungnya selalu kita kerjain berdua.</p>
+      <div class="emoji-container">
+        <span class="emoji e1">💙</span><span class="emoji e2">💙</span><span class="emoji e3">💙</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="message-wrapper">
+    <div class="message-box">
+      <p>Semua itu bakal selalu jadi bagian yang aku simpan baik-baik. Mungkin ini bukan perpisahan yang aku harapkan, tapi keadaan mengharuskan. Berat banget rasanya ninggalin rutinitas yang sudah terasa seperti rumah terutama kamu. Walaupun jalannya sekarang beda, aku berharap kita tetap jaga komunikasi. Aku doakan kamu selalu bahagia dan sukses ke mana pun langkahmu setelah ini.</p>
+      <div class="emoji-container">
+        <span class="emoji e1">💙</span><span class="emoji e2">💙</span><span class="emoji e3">💙</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="message-wrapper">
+    <div class="message-box">
+      <p>Kalau suatu hari kita dipertemukan lagi dalam situasi yang lebih baik, aku percaya itu bukan kebetulan tapi takdir.</p>
+      <div class="emoji-container">
+        <span class="emoji e1">💙</span><span class="emoji e2">💙</span><span class="emoji e3">💙</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="message-wrapper">
+    <img src="foto/amplopp.png" class="envelope-icon" alt="Amplop">
+    <div class="message-box">
+      <p><i>Terima kasih sudah menjadi bagian penting dalam hidupku.</i> Sampai bertemu lagi, ya 🌿</p>
+      <div class="emoji-container">
+        <span class="emoji e1">💙</span><span class="emoji e2">💙</span><span class="emoji e3">💙</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Images -->
+  <div class="bg-images">
+    <img src="foto/mobil.png" alt="Mobil">
+    <img src="foto/komputer.png" alt="Komputer">
+    <img src="foto/makan.png" alt="Makan">
+  </div>
+
+  <!-- Memories -->
+  <div class="memories-section">
+    <h2>Memories</h2>
+    <div class="memories-grid">
+      <div class="polaroid" style="transform:rotate(-3deg);"><img src="foto/1.jpeg"><div class="polaroid-date">01 Ags 2025</div></div>
+      <div class="polaroid" style="transform:rotate(2deg);"><img src="foto/2.jpeg"><div class="polaroid-date">05 Ags 2025</div></div>
+      <div class="polaroid" style="transform:rotate(-2deg);"><img src="foto/3.jpeg"><div class="polaroid-date">22 Ags 2025</div></div>
+      <div class="polaroid" style="transform:rotate(3deg);"><img src="foto/4.jpeg"><div class="polaroid-date">12 Sep 2025</div></div>
+      <div class="polaroid" style="transform:rotate(3deg);"><img src="foto/5.jpeg"><div class="polaroid-date">12 Sep 2025</div></div>
+      <div class="polaroid" style="transform:rotate(3deg);"><img src="foto/fotbar.jpeg"><div class="polaroid-date">22 Ags 2025</div></div>
+    </div>
+    <video controls>
+      <source src="1.mp4" type="video/mp4">
+      Browser kamu tidak mendukung video.
+    </video>
+  </div>
+
+   <!-- WRAPPER UTAMA -->
+<div style="width:100%; max-width:420px; margin-top:25px;">
+
+    <!-- LAYOUT 3 FOTO (2 kiri + 1 kanan) -->
+    <div style="display:flex; gap:10px; width:100%;">
+
+        <!-- KIRI (2 foto atas–bawah) -->
+        <div style="width:50%; display:flex; flex-direction:column; gap:10px;">
+            <img src="foto/fotbar.jpeg" 
+                 style="width:100%; height:auto; border-radius:10px; object-fit:cover;">
+            <img src="foto/kita.jpg" 
+                 style="width:100%; height:auto; border-radius:10px; object-fit:cover;">
+        </div>
+
+        <!-- KANAN (1 foto besar) -->
+        <div style="width:50%;">
+            <img src="foto/4.jpeg" 
+                 style="width:100%; height:100%; border-radius:10px; object-fit:cover;">
+        </div>
+
+    </div>
+
+    <!-- FOTO ILHAM DI BAWAHNYA -->
+    <div style="margin-top:12px; width:100%;">
+        <img src="foto/ilham.png" 
+             style="width:150px; height:auto; border-radius:10px; display:block; margin:auto;">
+    </div>
+
+</div>
+<div style="text-align:center; margin-top:30px; padding:10px 0; font-size:12px; color:#444;">
+    © 2025 AFS. All Rights Reserved.
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
